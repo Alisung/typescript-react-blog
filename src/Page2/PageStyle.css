@@ -1,0 +1,71 @@
+
+.postAdd1 {
+    margin-left: 30%;
+    margin-top: 5%;
+    
+}
+.postMenu {
+    background-color:white;
+    width : 50%;
+    margin-left: 25%;
+    margin-top: 1%;
+    border: 1px solid black;
+}
+
+.postli {
+    list-style-type: none;
+    text-align: center;
+    padding-left: 0;
+    
+}
+.postaddbutton {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+    margin-left: 10px;
+}
+.buttonpostdelete {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.buttonpostupdate {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.buttoncommentadd {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.buttoncommentview {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.buttoncommentdelete {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.buttoncommentupdate {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+}
+.postaddtext {
+    width: 500px;
+}
+.postButton {
+    text-align: right;
+}
+.commettoggle {
+    width: 500px;
+}
+.postupdateBox {
+    width: 500px;
+}
+.commentToggle2 {
+    width: 500px;
+}

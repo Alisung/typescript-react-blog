@@ -1,0 +1,38 @@
+a {
+    text-decoration-line: none;
+   
+}
+
+.Main1 {
+     
+     text-align: center;
+}
+.Main2 {
+    
+    text-align: center;
+}
+.Main3 {
+    text-align: center;
+}
+.div1 {
+    margin: 10px;
+    float: left;
+
+}
+.div2 {
+    margin: 10px;
+    float: left;
+
+}
+.div3 {
+    margin: 10px;
+    float : right;
+    color: black;
+}
+
+.Maindiv {
+    background-color: white;
+    width: auto;
+    height: 50px;
+    border-bottom: 1px solid black;
+}
