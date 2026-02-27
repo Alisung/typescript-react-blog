@@ -2,29 +2,12 @@ import { useEffect, useState } from "react"
 import Headers from "../Header/Headers"
 import { styled } from "styled-components";
 import "./PageStyle.css"
-
-interface commnetText {
-    commentId : number,
-    commentPost : string
-}
-export interface postinfomation {
-    id : number;
-    password : number;
-    post : string;
-    comment : commnetText[];
-    commentBool : boolean;
-}
+import { useAuth } from "../context/AuthContext"
+import { usePost } from "../context/PostContext"
 
 const Page2 : React.FC = ()=> {
-
-    const [post_List, set_post_List] = useState<postinfomation[]>([{
-        id : 9999999,
-        password : 123,
-        post : "반갑습니다",
-        comment : [{commentId : 99999, commentPost : "댓글"},{commentId : 9999, commentPost :"댓글2"}],
-        commentBool : false
-    },
-    ])
+    const { isLoggedIn, currentUser } = useAuth();
+    const { postList, setPostList, postNumber, setPostNumber, commentNumber, setCommentNumber } = usePost();
 
     const [input_Text,set_Input_Text] = useState<string>("")
     const [correct_Post, set_Correct_Post]= useState<string>("")
@@ -33,23 +16,21 @@ const Page2 : React.FC = ()=> {
     const [post_comment, set_Post_Comment] = useState<Boolean>(true)
     const [comment_Input_Text,set_Comment_Input_Text] = useState<string>("")
     const [correcation_Comment_Text, set_Correaction_Comment_Text] = useState<string>("")
-    const [comment_Number, set_Comment_Number] = useState<number>(0)
-    const [post_Number, set_Post_Number] = useState<number>(0)
     const [bool_Update, set_Bool_Update] = useState<boolean>(false)
     const [comment_Toggle2, set_Comment_Toggle2] = useState<boolean>(false)
     const [comment_Toggle3, set_Comment_Toggle3] = useState<boolean>(false)
     const [comment_Bool_Number, set_Comment_Bool_Number] = useState<number>(0)
 
     const post_Add = () => {
-        set_post_List(post_List.concat({id:post_Number, password:123, post:input_Text, comment:[], commentBool :false}))
-        set_Post_Number(post_Number+1)
+        setPostList(postList.concat({id:postNumber, password:123, post:input_Text, comment:[], commentBool :false, author: currentUser || ""}))
+        setPostNumber(postNumber+1)
     }
     const deletePost = (id : number) => {
-        set_post_List(post_List.filter((text) => text.id !== id))
+        setPostList(postList.filter((text) => text.id !== id))
     }
 
     const correctionPost = (text : number) => {
-        post_List.map((post)=> {
+        postList.map((post)=> {
             if(post.id === text) {
                 post.post = correct_Post
                 set_correct_Refresh(!correct_Refresh);
@@ -59,7 +40,7 @@ const Page2 : React.FC = ()=> {
 
     const post_Boolean = (text2 : number) => {
         
-        post_List&&post_List.map((bool1) => {
+        postList&&postList.map((bool1) => {
             
             if(bool1.id !== text2) {
                 bool1.commentBool = false
@@ -95,6 +76,7 @@ const Page2 : React.FC = ()=> {
 
     return (<>
     <Headers></Headers>
+    {isLoggedIn && (
     <div className="postAdd1">
         <input className="postaddtext"type="text" value={input_Text} onChange={textInput} placeholder="게시물추가하기"></input>
         <button className="postaddbutton" onClick={() => {
@@ -102,18 +84,20 @@ const Page2 : React.FC = ()=> {
                 set_Input_Text("")
                 }}>게시물추가하기</button>
     </div>
+    )}
 
-    {post_List && post_List.map ((menu2)=> {
+    {postList && postList.map ((menu2)=> {
         return(
             <>
             <div className="postMenu">
             <ul className="postli">
-                <li>{menu2.post}</li>
+                <li>{menu2.author}:{menu2.post}</li>
             </ul>
             
             <div className="postButton">
                 
-            
+            {isLoggedIn && currentUser === menu2.author && (
+            <>
             <button className="buttonpostdelete"onClick={() => {
                 deletePost(menu2.id)
                 set_Bool_Update(false)
@@ -133,7 +117,10 @@ const Page2 : React.FC = ()=> {
             }
                 
                 }>게시물수정</button>
-            
+            </>
+            )}
+            {isLoggedIn && (
+            <>
             <button className="buttoncommentadd" onClick={() => {
                 set_Comment_Toggle2(!comment_Toggle2)
                 let sesstion_Id : string= String(menu2.id)
@@ -153,6 +140,8 @@ const Page2 : React.FC = ()=> {
                 // set_Comment_Toggle3(!comment_Toggle3)
                 
             }}>댓글</button>
+            </>
+            )}
             {menu2.comment && menu2.comment.map((menu3) => {
                 
                 return (
@@ -160,9 +149,11 @@ const Page2 : React.FC = ()=> {
                 <PostComment display={menu2.commentBool}>
                 
                 <ul className="postli">
-                    <li>{menu3.commentPost}</li>
+                    <li>{menu3.author}:{menu3.commentPost}</li>
                 </ul>
                 
+                {isLoggedIn && currentUser === menu3.author && (
+                <>
                 <button className="buttoncommentdelete" onClick={() => {
                     console.log(menu2.comment)
                     let menu4 =menu2.comment.filter((menu4) => menu4.commentId !== menu3.commentId)
@@ -180,6 +171,8 @@ const Page2 : React.FC = ()=> {
                     set_Comment_Input_Text("")
                     set_Comment_Toggle2(false)
                 }}>댓글 수정</button>
+                </>
+                )}
                 </PostComment>
                 </>
                 )
@@ -196,7 +189,7 @@ const Page2 : React.FC = ()=> {
                 <input className="commettoggle" type = "text" onChange={correacation_Input_comment} value={correcation_Comment_Text} placeholder="댓글 수정하기"></input>
 
                 <button onClick={() => {
-                    post_List&&post_List.map((post) => {
+                    postList&&postList.map((post) => {
                         post.comment.map((post2) => {
                             let infoId : number = Number(sessionStorage.getItem("comment_Number"))
                             if(post2.commentId === infoId) {
@@ -219,7 +212,7 @@ const Page2 : React.FC = ()=> {
             <PostUpdateBox display={bool_Update}>
                 <input className="postupdateBox" type="text" value={correct_Post} onChange={correaction_Input} placeholder="게시물 수정"></input>
                 <button onClick={() => {
-                    post_List&&post_List.map((post) => {
+                    postList&&postList.map((post) => {
                         
                         const post_Update_Fuuction = (text : number) => {
                             
@@ -228,7 +221,7 @@ const Page2 : React.FC = ()=> {
                                 set_Correct_Post("")
                                 set_correct_Refresh(!correct_Refresh);
                                 set_Bool_Update(!bool_Update)
-                            }    
+                            }
                         }
                         let infoId : number = Number(sessionStorage.getItem("post_number"))
                        post_Update_Fuuction(infoId)
@@ -244,13 +237,13 @@ const Page2 : React.FC = ()=> {
             <Commnet_Toggle2 display ={comment_Toggle2}>
                 <input className="commentToggle2" type="text" onChange={comment_Input} value={comment_Input_Text} placeholder="댓글달기"></input>
                 <button onClick={() => {
-                    post_List&&post_List.map((post)=> {
+                    postList&&postList.map((post)=> {
                         let infoId : number = Number(sessionStorage.getItem("post_Comment_number"))
                         if(post.id === infoId) {
-                            let comment_Post = post.comment.concat({commentId : comment_Number ,commentPost : comment_Input_Text})
+                            let comment_Post = post.comment.concat({commentId : commentNumber ,commentPost : comment_Input_Text, author: currentUser || ""})
                             post.comment = comment_Post
                             set_Post_Comment(!post_comment)
-                            set_Comment_Number(comment_Number+1)
+                            setCommentNumber(commentNumber+1)
                             set_Comment_Input_Text("")
                             set_Comment_Toggle2(false)
                         }

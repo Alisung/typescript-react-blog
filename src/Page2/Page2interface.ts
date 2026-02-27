@@ -1,12 +1,14 @@
 
 export interface commnetText {
     commentId : number,
-    commentPost : string
+    commentPost : string,
+    author : string
 }
 export interface postinfomation {
     id : number;
     password : number;
     post : string;
-    comment : commnetText[]
-
+    comment : commnetText[];
+    commentBool : boolean;
+    author : string;
 }

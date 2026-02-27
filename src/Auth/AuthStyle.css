@@ -1,0 +1,72 @@
+.auth-container {
+    margin-top: 5%;
+}
+
+.auth-box {
+    background-color: white;
+    width: 50%;
+    margin-left: 25%;
+    margin-top: 1%;
+    border: 1px solid black;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+    list-style-type: none;
+    padding: 0;
+}
+
+.auth-input-group {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.auth-input {
+    width: 500px;
+    padding: 8px;
+    border: 1px solid black;
+    font-size: 14px;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: black;
+}
+
+.auth-button {
+    background-color: white;
+    border: none;
+    line-height: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.auth-button:hover {
+    text-decoration: underline;
+}
+
+.auth-buttons-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    color: black;
+}
+
+.auth-link a {
+    color: black;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}

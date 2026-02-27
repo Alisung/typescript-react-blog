@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import "./HeaderStyle.css"
 import { useState } from "react";
 import styled from "styled-components";
+import { useAuth } from "../context/AuthContext";
 
 const Headers : React.FC = () => {
+    const { isLoggedIn, currentUser, logout } = useAuth();
 
     const [Background_Number,Set_Background_Number] = useState("white")
     const [Background_Coler,setBackground_Coler] = useState(true)
@@ -34,35 +36,30 @@ const Headers : React.FC = () => {
         </>)
     }
 
+    const handleLogout = () => {
+        logout();
+    };
+
     return (
         <>
-        {/* <body style={{
-            backgroundColor : Background_Number,
-            color : Background_TextColer
-
-        }}> */}
-        
             <div className="Maindiv">
-            {/* <div className="div1">
-                <Link to={"/"}><span className="Main1">메인페이지</span></Link>
-            </div> */}
             <div className="div2">
                 <Link to={"/page2/"}><span className="Main2">게시물페이지</span></Link>
             </div>
-            {/* <div className="div3">
-                <span className="Main3" onClick={dark_Mode}>{dark_white_Mode}</span>
-            </div> */}
+            <div className="auth-buttons">
+                {isLoggedIn ? (
+                    <>
+                        <span className="user-name">{currentUser}님</span>
+                        <span className="auth-text" onClick={handleLogout}>로그아웃</span>
+                    </>
+                ) : (
+                    <>
+                        <Link to="/signup"><span className="auth-text">회원가입</span></Link>
+                        <Link to="/login"><span className="auth-text">로그인</span></Link>
+                    </>
+                )}
+            </div>
         </div>
-        
-        {/* <div style={{
-            backgroundColor : Background_Number,
-            color : Background_TextColer,
-        }}> */}
-        
-        {/* </div> */}
-        
-        {/* </body> */}
-        
         </>
     )
 }
